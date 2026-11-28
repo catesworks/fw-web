@@ -22,5 +22,5 @@ Rotation and expiry reminders for every minted key: rollkit (2027-11-11 / 2027-1
 ## Checks (read-only)
 
 - SES: all 11 identities `[true, SUCCESS, SUCCESS]` (zitadel-emails-worker); uptimeloom, rollkit, pipeo confirmed by their sessions; dont-panic and hullstock checked by this session under `AWS_PROFILE=workloom` (account 054772656652) because those sessions' shells were in another account.
-- Hub DMARC: `v=DMARC1; p=quarantine; rua=mailto:<local>@fleetworks.dev; fo=1`; `fleetworks.dev` MX is Cloudflare Email Routing. Whether a routing rule exists for the local part: not verified.
+- DMARC: six records at `_dmarc.auth.{id,chorus,helmsman,rolodex,warden,yp}.fleetworks.dev`, each `v=DMARC1; p=quarantine; rua=mailto:dmarc@fleetworks.dev; fo=1`. `fleetworks.dev` MX is Cloudflare Email Routing, and an enabled forward rule for `dmarc@fleetworks.dev` exists (Cloudflare API, read-only). Bare `fleetworks.dev` has no `_dmarc` record.
 - Login v2 source at v4.17.3: full route list, settings gating, and the v2 API methods it calls, sent to hullstock-worker.
