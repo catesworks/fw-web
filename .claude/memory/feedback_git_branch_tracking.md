@@ -13,3 +13,5 @@ Create branches with `git switch --no-track -c <name> origin/main` and push with
 **Why:** `git switch -c feat/x origin/main` set upstream to `origin/main`, and `git push -u origin feat/x` pushed the commit straight to `main` (fw-web `ea8b7ed`, rollkit org entry, no PR review). The owner chose to keep it, but it skipped review on an infra change.
 
 **How to apply:** every new branch in fw-web and the other catesworks repos; check `git ls-remote --heads origin <name>` after pushing.
+
+Also (2026-11-28): before adding a commit to a PR branch, check `gh pr view <n> --json state`. The owner may already have merged it; a push then recreates a stale branch. `git cherry-pick` has no `-q` flag, and `set -e` did not stop the compound command in this harness, so check each step.
