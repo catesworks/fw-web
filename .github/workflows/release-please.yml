@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   release-please:
-    runs-on: { group: ci-runners, labels: [self-hosted, macOS, ARM64] }
+    runs-on: ubuntu-latest # public repo: ci-runners does not allow public repos
     steps:
       - uses: googleapis/release-please-action@v4
         with:
