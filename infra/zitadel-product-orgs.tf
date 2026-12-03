@@ -19,6 +19,7 @@
 locals {
   # Org name = key. Lowercase product slug.
   zitadel_product_orgs = toset([
+    "agentforge",
     "bookweave",
     "collectweave",
     "dont-panic",
