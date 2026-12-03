@@ -76,3 +76,19 @@ resource "cloudflare_record" "dmarc" {
   ttl     = 300
   comment = "DMARC (${each.key}) — managed by fleetworks-web/infra"
 }
+
+# --- DMARC on the bare fleetworks.dev domain ----------------------------------
+# The auth.* records above cover only the SES sending subdomains. Mail sent as
+# @fleetworks.dev itself had no DMARC policy. Monitoring only (p=none) so the
+# rua reports show who sends as the bare domain before any enforcement; tighten
+# in a later PR after reading them. The hub's zone id is reused (same
+# fleetworks.dev zone).
+resource "cloudflare_record" "dmarc_apex" {
+  zone_id = var.domains[var.hub_identity_domain].cloudflare_zone_id
+  name    = "_dmarc"
+  type    = "TXT"
+  content = "v=DMARC1; p=none; rua=mailto:${var.domains[var.hub_identity_domain].dmarc_rua}; fo=1"
+  proxied = false
+  ttl     = 300
+  comment = "DMARC (fleetworks.dev apex, monitoring) — managed by fleetworks-web/infra"
+}
