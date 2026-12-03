@@ -24,6 +24,7 @@ locals {
     "dont-panic",
     "formweave",
     "hullstock",
+    "knowledge",
     "linkweave",
     "localweave",
     "localweave-staff",
