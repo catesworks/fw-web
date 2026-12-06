@@ -4,7 +4,7 @@ Updated 2026-12-06.
 
 ## Blocked on the owner
 
-1. The sparky CI runner (`gha`, umask 077) cannot read `/Volumes/dev-ssd/supabase/config.json` (the directory is `drwx------`, owned by the owner's user), so line-os e2e-authed legs that land on sparky fail intermittently (reported by sparky-line-os, runs 47137253134 and 47202425852). Give `gha` read access or move the config.
+1. sparky runner and `/Volumes/dev-ssd/supabase`: do NOT widen permissions on that directory (the owner's working dir; the owner's standing instruction, reported by sparky-catesworks; a CI user with read access would expose it to every job, including PR branches). Fixed without a permission change by line-os #333 (merged 2026-12-04: the Supabase CLI runs from the job's temp workdir, so its walk-up never reaches the volume). Open only until sparky-line-os reports an e2e-authed leg passing on the sparky runner.
 2. Decide the DMARC tightening: bare `fleetworks.dev` now has `p=none` (applied 2026-12-06); the six `auth.*` records are `p=quarantine`. Read the reports at `dmarc@fleetworks.dev`, then decide on `p=quarantine`/`p=reject` for the apex.
 
 ## Blocked on remaining work
