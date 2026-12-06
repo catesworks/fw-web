@@ -24,3 +24,9 @@ Rotation and expiry reminders for every minted key: rollkit (2027-11-11 / 2027-1
 - SES: all 11 identities `[true, SUCCESS, SUCCESS]` (zitadel-emails-worker); uptimeloom, rollkit, pipeo confirmed by their sessions; dont-panic and hullstock checked by this session under `AWS_PROFILE=workloom` (account 054772656652) because those sessions' shells were in another account.
 - DMARC: six records at `_dmarc.auth.{id,chorus,helmsman,rolodex,warden,yp}.fleetworks.dev`, each `v=DMARC1; p=quarantine; rua=mailto:dmarc@fleetworks.dev; fo=1`. `fleetworks.dev` MX is Cloudflare Email Routing, and an enabled forward rule for `dmarc@fleetworks.dev` exists (Cloudflare API, read-only). Bare `fleetworks.dev` has no `_dmarc` record.
 - Login v2 source at v4.17.3: full route list, settings gating, and the v2 API methods it calls, sent to hullstock-worker.
+
+## Update 2026-12-06
+
+- **#37 (`9b464e9`) knowledge org and #38 (`5ab5fcf`) agentforge org:** each approved by an independent read-only review, merged, applied by this session on the owner's go (scoped saved plan, exactly 3 to add, 0 change, 0 destroy), ids verified read-only and recorded in `fw-web/zitadel-product-orgs/prod`, org-scoped keys minted into `fw-web/zitadel-knowledge-terraform/prod` and `fw-web/zitadel-agentforge-terraform/prod` (expire 2028-01-03). anvil-catesworks applied knowledge/infra/zitadel with the knowledge key (5 added).
+- **#39 (`f105fbf`):** `_dmarc.fleetworks.dev` `p=none`, applied 2026-12-06 (1 add). The fleetworks.dev DNS is managed by this repo (`infra/dns.tf`), not hostinger terraform.
+- **#33, #34, #36:** docs follow-up, and release-please CI changes by another session; #35 is the release-please bot PR (not reviewed here).
