@@ -2,11 +2,12 @@
 // eslint-disable-next-line import/no-unresolved
 import pw from 'playwright';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const { chromium } = pw;
 
 const BASE = 'https://id.fleetworks.dev';
-const INFRA = '/Volumes/dev-ssd/repos/personal/fleetworks-web/infra';
+const INFRA = fileURLToPath(new URL('../infra', import.meta.url));
 const PW = fs.readFileSync(`${INFRA}/zitadel-admin-password.txt`, 'utf8').trim();
 const LOGIN = 'admin@fleetworks.id.fleetworks.dev';
 

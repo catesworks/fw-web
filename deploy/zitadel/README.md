@@ -141,7 +141,7 @@ manual migration steps before crossing a major version.
 ```bash
 cd infra
 export AWS_PROFILE=workloom AWS_REGION=us-east-2
-set -a; source ~/../Volumes/dev-ssd/repos/personal/.envrc; set +a
+set -a; source "${PERSONAL_ROOT:?}/.env.local"; set +a
 export TF_VAR_cloudflare_api_token=$CLOUDFLARE_API_TOKEN \
        TF_VAR_cloudflare_account_id=$CLOUDFLARE_ACCOUNT_ID
 ~/.local/bin/terraform-1.15.8 apply
