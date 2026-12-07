@@ -31,6 +31,7 @@ locals {
     "no-reply@auth.pipeo.catesworks.dev",        # pipeo and pipeo-staff (orgs 398176038015730022, 398176037730517350)
     "no-reply@auth.dont-panic.catesworks.dev",   # dont-panic (org 399512501395390822)
     "no-reply@auth.rollkit.catesworks.dev",      # rollkit (org 399221076892057958)
+    "no-reply@auth.localweave.catesworks.dev",   # localweave (orgs 399510326967533926, 399510326917202278)
   ]
 }
 
