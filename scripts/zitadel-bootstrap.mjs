@@ -2,12 +2,13 @@
 // eslint-disable-next-line import/no-unresolved
 import pw from 'playwright';
 import fs from 'node:fs';
-import { fileURLToPath } from 'node:url';
 
 const { chromium } = pw;
 
 const BASE = 'https://id.fleetworks.dev';
-const INFRA = fileURLToPath(new URL('../infra', import.meta.url));
+const ROOT = process.env.CATESWORKS_ROOT;
+if (!ROOT) throw new Error('Set CATESWORKS_ROOT (loaded by direnv from the catesworks root)');
+const INFRA = `${ROOT}/fw-web/infra`;
 const PW = fs.readFileSync(`${INFRA}/zitadel-admin-password.txt`, 'utf8').trim();
 const LOGIN = 'admin@fleetworks.id.fleetworks.dev';
 
