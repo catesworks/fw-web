@@ -21,6 +21,7 @@ locals {
   zitadel_product_orgs = toset([
     "agentforge",
     "bookweave",
+    "chefiq",
     "collectweave",
     "dont-panic",
     "formweave",
