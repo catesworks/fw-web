@@ -30,3 +30,11 @@ Rotation and expiry reminders for every minted key: rollkit (2027-11-11 / 2027-1
 - **#37 (`9b464e9`) knowledge org and #38 (`5ab5fcf`) agentforge org:** each approved by an independent read-only review, merged, applied by this session on the owner's go (scoped saved plan, exactly 3 to add, 0 change, 0 destroy), ids verified read-only and recorded in `fw-web/zitadel-product-orgs/prod`, org-scoped keys minted into `fw-web/zitadel-knowledge-terraform/prod` and `fw-web/zitadel-agentforge-terraform/prod` (expire 2028-01-03). anvil-catesworks applied knowledge/infra/zitadel with the knowledge key (5 added).
 - **#39 (`f105fbf`):** `_dmarc.fleetworks.dev` `p=none`, applied 2026-12-06 (1 add). The fleetworks.dev DNS is managed by this repo (`infra/dns.tf`), not hostinger terraform.
 - **#33, #34, #36:** docs follow-up, and release-please CI changes by another session; #35 is the release-please bot PR (not reviewed here).
+
+## Update 2026-12-09
+
+- **#47 (`4c6ac95`) chefiq org:** reviewed, merged, applied (3 to add), ids recorded, org-scoped key minted into `fw-web/zitadel-chefiq-terraform/prod` (expires 2028-01-08, calendar reminders set), on the owner's go in this session. Org 403113320992735590.
+- **#48 (`b260a69`) chefiq From:** `no-reply@auth.chefiq.catesworks.dev` added to the zitadel-emails worker send policy; applied (0 add, 1 change); live policy lists 13 senders. SES identity verified by sparky-chefiq; SES_ALLOWED_FROM_PATTERNS and worker release were zitadel-emails'.
+- **#50 (`4b68d9e`) link tracking:** the SES account had VDM engagement metrics ENABLED, so auth mail links went through awstrack.me (confirmed on a delivered reset mail). Added `aws_sesv2_configuration_set.zitadel_emails_auth` with engagement metrics DISABLED; applied (1 add). Worker 0.1.14 passes it on every send; a real reset mail afterwards had no tracked links (zitadel-emails, 2026-12-09).
+- **Hosted login logo:** was 404 on `account.fleetworks.dev/assets/v1/...` for every org (the login host did not serve assets). hostinger added a proxy for `/assets/v1/`; verified in a browser on two orgs. `/favicon.ico` on that host is still 404 (cosmetic).
+- **chefiq questions answered (read-only):** no chefiq project existed before the org; advice sent to set both project checks and not to trust email_verified across orgs.
