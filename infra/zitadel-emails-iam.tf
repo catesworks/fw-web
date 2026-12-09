@@ -68,9 +68,18 @@ resource "aws_iam_user_policy" "zitadel_emails_worker_send" {
 # The SES account has VDM engagement metrics ENABLED, which rewrites links (and
 # adds an open pixel) through an awstrack.me host, including password-reset and
 # invite links. This set turns that off for auth mail only, without changing the
-# account-wide setting. The worker must pass its name as ConfigurationSetName.
+# account-wide setting. The worker (0.1.14+) passes its name as ConfigurationSetName
+# on every send.
+#
+# DO NOT delete this set: the worker treats NotFoundException as permanent, so every
+# auth mail would fail. DO NOT add an OPEN or CLICK event destination: that turns
+# tracking (link rewriting and the open pixel) back on.
 resource "aws_sesv2_configuration_set" "zitadel_emails_auth" {
   configuration_set_name = "zitadel-emails-auth"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 
   vdm_options {
     dashboard_options {
