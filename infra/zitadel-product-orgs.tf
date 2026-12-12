@@ -33,6 +33,7 @@ locals {
     "pipeo",
     "pipeo-staff",
     "rollkit",
+    "session-bus",
     "uptimeloom",
   ])
 }
