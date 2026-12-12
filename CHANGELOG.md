@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.3.0](https://github.com/catesworks/fw-web/compare/v0.2.0...v0.3.0) (2026-12-12)
+
+
+### Features
+
+* **infra:** add the chefiq Zitadel product org ([#47](https://github.com/catesworks/fw-web/issues/47)) ([4c6ac95](https://github.com/catesworks/fw-web/commit/4c6ac95616e43e2e59aa3ec559cd2d23288dd1f0))
+* **infra:** add the session-bus Zitadel product org ([21eaac6](https://github.com/catesworks/fw-web/commit/21eaac6ec5ee60e0026e624e7e24373672428b5d))
+* **infra:** allow the chefiq From in the zitadel-emails worker SES policy ([#48](https://github.com/catesworks/fw-web/issues/48)) ([b260a69](https://github.com/catesworks/fw-web/commit/b260a6973e7920c813964539249b40d9c8e8ee9d))
+* **infra:** SES configuration set without engagement tracking for auth mail ([#50](https://github.com/catesworks/fw-web/issues/50)) ([4b68d9e](https://github.com/catesworks/fw-web/commit/4b68d9ebc14c9dbfea83a8678f8f08babc85a579))
+
+
+### Bug Fixes
+
+* **dev:** build sibling-repo paths from CATESWORKS_ROOT (catesworks-5aid) ([#46](https://github.com/catesworks/fw-web/issues/46)) ([698e1f0](https://github.com/catesworks/fw-web/commit/698e1f03f1c0f4258efa3c741e2d1b404adc9f46))
+* **dev:** point BEADS_DIR at the sibling fw-beads/.beads (catesworks-5aid) ([01d5539](https://github.com/catesworks/fw-web/commit/01d55391cd37a2b21c760cc02c556b62a2242560))
+* **dev:** replace machine-specific /Volumes/dev-ssd paths (catesworks-5aid) ([#45](https://github.com/catesworks/fw-web/issues/45)) ([038f72a](https://github.com/catesworks/fw-web/commit/038f72a0ffe1e7820b5697f0e1f3b83789dc584c))
+
 ## [0.2.0](https://github.com/catesworks/fw-web/compare/v0.1.0...v0.2.0) (2026-12-06)
 
 
