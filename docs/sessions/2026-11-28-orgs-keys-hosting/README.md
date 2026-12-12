@@ -1,5 +1,7 @@
 # Session dossier: product orgs, keys, #14 apply and hosting docs (2026-11-12 to 2026-11-28)
 
+> **Superseded (2026-12-12):** read `docs/sessions/2026-12-12-orgs-mail-keys/README.md` first.
+
 Session `fw-web-worker` (bus name `anvil-fw-web`). Continues `docs/sessions/2026-11-11-orgs-register-sync/`. Created three more product orgs and minted their keys, saw the instance-default `allow_register = false` applied, corrected the stale Fly hosting docs, checked every product's SES identity, and answered many peer sessions.
 
 ## State in one paragraph

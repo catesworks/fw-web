@@ -15,3 +15,5 @@ fw-web-worker session, 2026-11-07 to 2026-11-11. Rollkit Zitadel org applied (or
 **How to apply:** resume from `docs/sessions/2026-11-11-orgs-register-sync/README.md` and `FOLLOWUPS.md` in fw-web. Owner applies hub Terraform from their terminal with `AWS_PROFILE=workloom` and per-instance `-target`. Never push a new branch with `git push -u` from a branch tracking `origin/main` (see [[feedback-git-branch-tracking]]).
 
 **Update 2026-11-28:** #14 is APPLIED (hullstock-worker, scoped plan, 2026-11-24). Orgs localweave, localweave-staff and dont-panic are created, their ids recorded and keys minted (calendar reminders set). All 11 SES identities verify. Current resume point: `docs/sessions/2026-11-28-orgs-keys-hosting/README.md`.
+
+**Update 2026-12-12:** orgs agentforge, knowledge, chefiq and session-bus also applied and keyed; auth mail link tracking off (configuration set zitadel-emails-auth); apex DMARC p=none with report review 2026-12-20. Current resume point: `docs/sessions/2026-12-12-orgs-mail-keys/README.md`.
