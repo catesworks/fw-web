@@ -1,3 +1,3 @@
-- [Orgs and register sync, Nov 2026](project_orgs_register_sync_2026_11.md) — rollkit, localweave(-staff), dont-panic orgs keyed; #14 APPLIED 2026-11-24; resume from docs/sessions/2026-11-28-orgs-keys-hosting/
+- [Orgs, mail and keys, Dec 2026](project_orgs_register_sync_2026_11.md) — product orgs applied and keyed through session-bus; auth mail tracking off; resume from docs/sessions/2026-12-12-orgs-mail-keys/
 - [Branch tracking gotcha](feedback_git_branch_tracking.md) — use --no-track and an explicit push refspec; a plain push -u landed a commit on main
 - [Zitadel hosting is app-02, not Fly](reference_zitadel_hosting_app02.md) — CapRover since 2026-09-29; real config in hostinger services.yml; fw-web deploy/ Fly docs are history
